@@ -1,0 +1,16 @@
+html, body {
+    height: 100vh;
+    margin: 0 0;
+}
+
+button.material {
+    width: 100%;
+    height: 20%;
+    border: 3px solid #000;
+    background-color: #EE630C;
+    font-size: 30px;
+}
+
+p {
+    white-space: pre-wrap;
+}
