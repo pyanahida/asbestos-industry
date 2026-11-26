@@ -1,4 +1,5 @@
 import { DOM } from "./doms.js";
+import { save, load } from "./storage.js";
 
 export function main() {
 
@@ -10,6 +11,7 @@ let data = {
 function get(name, n) {
     data[name] += n;
     render();
+    save(data, "data");
 }
 
 function render() {
@@ -31,6 +33,7 @@ DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
 
 // Loaded
 window.addEventListener('load', () => {
+    load(data, "data");
     render();
 });
 
