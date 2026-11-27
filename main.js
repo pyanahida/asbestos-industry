@@ -5,6 +5,7 @@ export function main() {
 
 let data = {
     asbestos: 0,
+    "processed asbestos": 0,
     money: 0
 };
 
@@ -75,6 +76,7 @@ DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
 DOM.GotoShop.addEventListener('click', () => { switchPage('shop'); });
 DOM.GotoHome.addEventListener('click', () => { switchPage('home'); });
 DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
+DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, money: 80}, {"processed asbestos": 8}); });
 
 // Loaded
 window.addEventListener('load', () => {

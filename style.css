@@ -3,7 +3,7 @@ html, body {
     margin: 0 0;
 }
 
-button.material {
+button.page-btn {
     width: 100%;
     height: 20%;
     border: 3px solid #000;
@@ -12,7 +12,7 @@ button.material {
     margin-bottom: -3px;
 }
 
-button.sell {
+button.shop-btn {
     width: 100%;
     height: 10%;
     border: 3px solid #000;
