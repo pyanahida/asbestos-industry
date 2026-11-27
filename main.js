@@ -66,7 +66,7 @@ function buy(consume, obtain) {
         data[i] += obtain[i];
     }
     
-    save();
+    save(data, "data");
     render();
 }
 
