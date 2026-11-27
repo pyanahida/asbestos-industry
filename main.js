@@ -5,7 +5,8 @@ export function main() {
 
 let data = {
     asbestos: 0,
-    "processed asbestos": 0,
+    processed_asbestos: 0,
+    asbestos_plate_embryo: 0,
     money: 0
 };
 
@@ -21,10 +22,13 @@ function render() {
     
     // Traverse
     for (const i in data) {
+        // Convert underscores to spaces
+        const parsedName = i.replace(/_/g, " ");
+        
         // Capitalize the First Letter
         const showName = (
-            i.slice(0, 1).toUpperCase() +
-            i.slice(1)
+            parsedName.slice(0, 1).toUpperCase() +
+            parsedName.slice(1)
         )
         
         temp += `${showName}: ${data[i]}\n`;
@@ -76,7 +80,8 @@ DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
 DOM.GotoShop.addEventListener('click', () => { switchPage('shop'); });
 DOM.GotoHome.addEventListener('click', () => { switchPage('home'); });
 DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
-DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, money: 80}, {"processed asbestos": 8}); });
+DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, money: 80}, {processed_asbestos: 8}); });
+DOM.MakeEmbryo.addEventListener('click', () => { buy({processed_asbestos: 4}, {asbestos_plate_embryo: 1}); });
 
 // Loaded
 window.addEventListener('load', () => {
