@@ -7,6 +7,7 @@ let data = {
     asbestos: 0,
     processed_asbestos: 0,
     asbestos_plate_embryo: 0,
+    fuel: 0,
     money: 0
 };
 
@@ -81,6 +82,7 @@ DOM.GotoShop.addEventListener('click', () => { switchPage('shop'); });
 DOM.GotoHome.addEventListener('click', () => { switchPage('home'); });
 DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
 DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, money: 80}, {processed_asbestos: 8}); });
+DOM.BuyFuel.addEventListener('click', () => { buy({money: 60}, {fuel: 8000}); });
 DOM.MakeEmbryo.addEventListener('click', () => { buy({processed_asbestos: 4}, {asbestos_plate_embryo: 1}); });
 
 // Loaded

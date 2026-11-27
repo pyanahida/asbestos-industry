@@ -5,5 +5,6 @@ export const DOM = {
    SellAsb: document.getElementById("sell-asb"),
    ProcessAsb: document.getElementById("process-asb"),
    MakeEmbryo: document.getElementById("make-embryo"),
+   BuyFuel: document.getElementById("buy-fuel"),
    GotoHome: document.getElementById("goto-home")
 };
