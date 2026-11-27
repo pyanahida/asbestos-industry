@@ -4,7 +4,8 @@ import { save, load } from "./storage.js";
 export function main() {
 
 let data = {
-    asbestos: 0
+    asbestos: 0,
+    money: 0
 };
 
 // Defines
@@ -17,19 +18,62 @@ function get(name, n) {
 function render() {
     let temp = "";
     
+    // Traverse
     for (const i in data) {
+        // Capitalize the First Letter
         const showName = (
             i.slice(0, 1).toUpperCase() +
             i.slice(1)
         )
+        
         temp += `${showName}: ${data[i]}\n`;
     }
     
     DOM.Bag.textContent = temp;
 }
 
+function switchPage(to) {
+    const divs = document.querySelectorAll('div.full');
+    divs.forEach(div => {
+        // Switch
+        if (div.id === to) {
+            div.hidden = false;
+        } else {
+            div.hidden = true;
+        }
+    });
+}
+
+// Check whether the specified quantity of the specified item is available
+function haveItems(items) {
+    for (const i in items) {
+        if (items[i] > data[i]) return false;
+    }
+    return true;
+}
+
+// Buy
+function buy(consume, obtain) {
+    if (!(haveItems(consume))) {
+        alert("Insufficient resources");
+        return;
+    }
+    
+    for (const i in consume) {
+        data[i] -= consume[i];
+    }
+    for (const i in obtain) {
+        data[i] += obtain[i];
+    }
+    
+    render();
+}
+
 // Onclick
 DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
+DOM.GotoShop.addEventListener('click', () => { switchPage('shop'); });
+DOM.GotoHome.addEventListener('click', () => { switchPage('home'); });
+DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
 
 // Loaded
 window.addEventListener('load', () => {

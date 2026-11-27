@@ -9,8 +9,22 @@ button.material {
     border: 3px solid #000;
     background-color: #EE630C;
     font-size: 30px;
+    margin-bottom: -3px;
+}
+
+button.sell {
+    width: 100%;
+    height: 10%;
+    border: 3px solid #000;
+    background-color: #72D498;
+    font-size: 30px;
+    margin-bottom: -3px;
 }
 
 p {
     white-space: pre-wrap;
+}
+
+div.full {
+    min-height: 100vh;
 }
