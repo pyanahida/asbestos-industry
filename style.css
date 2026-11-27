@@ -25,6 +25,10 @@ p {
     white-space: pre-wrap;
 }
 
-div.full {
-    min-height: 100vh;
+div.page {
+    /*
+    Just a placeholder.
+    Because each div has its own id for page switching,
+    So I use a no-definitions CSS class name as the "2nd Id Group".
+    */
 }

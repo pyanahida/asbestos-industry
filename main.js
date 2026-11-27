@@ -33,7 +33,7 @@ function render() {
 }
 
 function switchPage(to) {
-    const divs = document.querySelectorAll('div.full');
+    const divs = document.querySelectorAll('div.page');
     divs.forEach(div => {
         // Switch
         if (div.id === to) {
@@ -66,6 +66,7 @@ function buy(consume, obtain) {
         data[i] += obtain[i];
     }
     
+    save();
     render();
 }
 
