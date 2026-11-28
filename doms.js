@@ -10,5 +10,6 @@ export const DOM = {
    SmeltAsb: document.getElementById("smelt-asb"),
    SmeltRock: document.getElementById("smelt-rock"),
    ProcessRock: document.getElementById("process-rock"),
+   MakeAsbBrick: document.getElementById("make-asbbrick"),
    GotoHome: document.getElementById("goto-home")
 };

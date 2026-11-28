@@ -12,6 +12,7 @@ let data = {
     rock: 0,
     pure_rock: 0,
     rock_brick: 0,
+    asbestos_brick: 0,
     money: 0
 };
 
@@ -93,6 +94,7 @@ DOM.BuyFuel.addEventListener('click', () => { buy({money: 60}, {fuel: 8000}); })
 DOM.SmeltAsb.addEventListener('click', () => { buy({fuel: 1000, asbestos_plate_embryo: 1}, {asbestos_plate: 1}); });
 DOM.SmeltRock.addEventListener('click', () => { buy({fuel: 1000, rock: 1}, {pure_rock: 1}); });
 DOM.ProcessRock.addEventListener('click', () => { buy({pure_rock: 4}, {rock_brick: 4}); });
+DOM.MakeAsbBrick.addEventListener('click', () => { buy({pure_rock: 1, asbestos_plate_embryo: 1}, {asbestos_brick: 1}); });
 
 // Loaded
 window.addEventListener('load', () => {
