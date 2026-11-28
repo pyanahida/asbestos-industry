@@ -28,6 +28,8 @@ Then visit <http://localhost:8000>.
 
 Since this project is hosted on GitHub, and I have already managed it, as shown in the illustration below, you can directly click [here](https://pyanahida.github.io/asbestos-industry/) to access it without requiring complex configuration.
 
+![Image evidence hosting this webpage](./pics/Screenshot_2026-11-28-21-45-35-836_com.android.browser-edit.jpg)
+
 ### 3
 
 The MT manager on Android supports ES modules. You can extract the files from the assets zip. Then, you can directly view the effect on your phone after decompressing the compressed file.
