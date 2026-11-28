@@ -15,5 +15,6 @@ export const DOM = {
    ProcessRock: document.getElementById("process-rock"),
    MakeAsbBrick: document.getElementById("make-asbbrick"),
    ProcessAsbBrick: document.getElementById("process-asbbrick"),
-   GotoHome: document.getElementById("goto-home")
+   GotoHome: document.getElementById("goto-home"),
+   Repo: document.getElementById("repo")
 };

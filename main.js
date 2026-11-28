@@ -92,6 +92,7 @@ DOM.MineRock.addEventListener('click', () => { get('rock', 1); });
 DOM.MineSand.addEventListener('click', () => { get('sand', 1); });
 DOM.GotoShop.addEventListener('click', () => { switchPage('shop'); });
 DOM.GotoHome.addEventListener('click', () => { switchPage('home'); });
+DOM.Repo.addEventListener('click', () => { window.location.href = 'https://github.com/pyanahida/asbestos-industry'; });
 // Sellings
 DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
 // Buyings
