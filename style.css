@@ -12,11 +12,20 @@ button.page-btn {
     margin-bottom: -3px;
 }
 
-button.shop-btn {
+button.shop-asb-btn {
     width: 100%;
     height: 10%;
     border: 3px solid #000;
     background-color: #72D498;
+    font-size: 30px;
+    margin-bottom: -3px;
+}
+
+button.shop-rock-btn {
+    width: 100%;
+    height: 10%;
+    border: 3px solid #000;
+    background-color: #A1A7A3;
     font-size: 30px;
     margin-bottom: -3px;
 }
