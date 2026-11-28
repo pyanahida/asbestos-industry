@@ -1,20 +1,23 @@
 import { DOM } from "./doms.js";
+import { randint } from "./rand.js";
 import { save, load } from "./storage.js";
 
 export function main() {
 
 let data = {
     asbestos: 0,
-    processed_asbestos: 0,
-    asbestos_plate_embryo: 0,
-    fuel: 0,
-    asbestos_plate: 0,
-    rock: 0,
-    pure_rock: 0,
-    rock_brick: 0,
     asbestos_brick: 0,
-    sclerotic_asbestos_brick: 0,
+    asbestos_plate: 0,
+    asbestos_plate_embryo: 0,
     bar: 0,
+    disposable_scraper: 0,
+    fuel: 0,
+    processed_asbestos: 0,
+    pure_rock: 0,
+    rock: 0,
+    rock_brick: 0,
+    sand: 0,
+    sclerotic_asbestos_brick: 0,
     money: 0
 };
 
@@ -86,13 +89,15 @@ function buy(consume, obtain) {
 // Onclick main
 DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
 DOM.MineRock.addEventListener('click', () => { get('rock', 1); });
+DOM.MineSand.addEventListener('click', () => { get('sand', 1); });
 DOM.GotoShop.addEventListener('click', () => { switchPage('shop'); });
 DOM.GotoHome.addEventListener('click', () => { switchPage('home'); });
 // Sellings
 DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
 // Buyings
-DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, money: 80}, {processed_asbestos: 8}); });
+DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, disposable_scraper: 8}, {processed_asbestos: randint(6, 10)}); });
 DOM.MakeEmbryo.addEventListener('click', () => { buy({processed_asbestos: 4}, {asbestos_plate_embryo: 1}); });
+DOM.MakeDs.addEventListener('click', () => { buy({bar: 2, rock: 3}, {disposable_scraper: 137}); });
 DOM.BuyFuel.addEventListener('click', () => { buy({money: 60}, {fuel: 8000}); });
 DOM.BuyBar.addEventListener('click', () => { buy({money: 8}, {bar: 1}); });
 DOM.SmeltAsb.addEventListener('click', () => { buy({fuel: 1000, asbestos_plate_embryo: 1}, {asbestos_plate: 1}); });

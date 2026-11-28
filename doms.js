@@ -7,6 +7,7 @@ export const DOM = {
    SellAsb: document.getElementById("sell-asb"),
    ProcessAsb: document.getElementById("process-asb"),
    MakeEmbryo: document.getElementById("make-embryo"),
+   MakeDs: document.getElementById("make-ds"),
    BuyFuel: document.getElementById("buy-fuel"),
    BuyBar: document.getElementById("buy-bar"),
    SmeltAsb: document.getElementById("smelt-asb"),
