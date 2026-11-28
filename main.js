@@ -8,6 +8,7 @@ let data = {
     processed_asbestos: 0,
     asbestos_plate_embryo: 0,
     fuel: 0,
+    asbestos_plate: 0,
     money: 0
 };
 
@@ -76,14 +77,16 @@ function buy(consume, obtain) {
     render();
 }
 
-// Onclick
+// Onclick main
 DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
 DOM.GotoShop.addEventListener('click', () => { switchPage('shop'); });
 DOM.GotoHome.addEventListener('click', () => { switchPage('home'); });
+// Buyings
 DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
 DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, money: 80}, {processed_asbestos: 8}); });
-DOM.BuyFuel.addEventListener('click', () => { buy({money: 60}, {fuel: 8000}); });
 DOM.MakeEmbryo.addEventListener('click', () => { buy({processed_asbestos: 4}, {asbestos_plate_embryo: 1}); });
+DOM.BuyFuel.addEventListener('click', () => { buy({money: 60}, {fuel: 8000}); });
+DOM.SmeltAsb.addEventListener('click', () => { buy({fuel: 1000, asbestos_plate_embryo: 1}, {asbestos_plate: 1}); });
 
 // Loaded
 window.addEventListener('load', () => {
