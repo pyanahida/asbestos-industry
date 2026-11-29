@@ -98,7 +98,7 @@ A second line runs in parallel: dig sand → buy fuel → `Smelt sand` into Glas
 | `rand.js` | `randint(min, max)` — returns a random integer within the inclusive range, used for the random output of processing asbestos and glass |
 | `storage.js` | `save()` / `load()` — `localStorage`-based saves with version compatibility handling |
 | `LICENSE` | MIT license, Copyright (c) 2026 AWGZYXDCZS |
-| `README.md` | This file |
+| `README.md` | This file; The only document in the entire warehouse that involves AI participation |
 | `pics/` | Screenshot referenced by the README (e.g. the GitHub Pages preview) |
 
 Module relationships: `index.html` → `main.js` → `doms.js` / `rand.js` / `storage.js`.
