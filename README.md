@@ -4,8 +4,8 @@
 
 The browser page title is **Industry: Asbestos & Glass**. From mining and trading to processing and smelting, turn raw asbestos all the way into hardened asbestos bricks. Zero dependencies, zero build step, with saves stored locally in the browser.
 
-- Current version: **v2.1.0** (main branch, 2026-11-278)
-- Tech stack: vanilla HTML5 + CSS3 + JavaScript6 (ES Modules)
+- Current version: **v1.3.0** (main branch, 2026-11-27)
+- Tech stack: vanilla HTML5 + CSS3 + JavaScript (ES Modules)
 - License: MIT © 2026 AWGZYXDCZS
 
 ---
@@ -46,6 +46,7 @@ The MT manager on Android supports ES modules. You can extract the files from th
 | `Quarrying` | Rock +1 |
 | `Digging sand` | Sand +1 |
 | `Go to shop` | Switch to the Shop page |
+| `View MIT Repo` | Open the repository page on GitHub |
 
 **Shop** handles buying, selling, and crafting. Every action consumes the recipe's inputs and grants its outputs; if you don't have enough resources, an `Insufficient resources` alert pops up. `Go back` returns to Home. The **Bag** area at the bottom of the page lists all resource counts in real time.
 
@@ -66,14 +67,18 @@ The MT manager on Android supports ES modules. You can extract the files from th
 | `Process pure rock` | Pure rock ×4 | Rock brick ×4 |
 | `Make asbestos brick` | Pure rock ×1 + Asbestos embryo ×1 | Asbestos brick ×1 |
 | `Process asbestos brick` | Asbestos brick ×1 + Asbestos board ×1 | Hardened asbestos brick ×1 |
+| `Smelt sand` | Fuel ×1000 + Sand ×1 | Glass ×1 |
+| `Smelt glass` | Fuel ×1000 + Glass ×1 | Molten glass ×1 |
 
 A typical production line: mine asbestos → sell it for money → buy Bars → craft scrapers in bulk from Bars and rock → process asbestos → make embryos → buy fuel and smelt → combine with pure rock to make bricks → finally process them into hardened asbestos bricks.
+
+A second line runs in parallel: dig sand → buy fuel → `Smelt sand` into Glass → `Smelt glass` into Molten glass.
 
 ---
 
 ## Resources & Saves
 
-`main.js` tracks 14 state fields: asbestos, asbestos brick, asbestos board, asbestos embryo, bar, disposable scraper, fuel, processed asbestos, pure rock, rock, rock brick, sand, hardened asbestos brick, and money. `render()` replaces underscores in variable names with spaces, capitalizes the first letter, and prints each resource on its own line.
+`main.js` tracks 16 state fields: asbestos, asbestos brick, asbestos board, asbestos board embryo, bar, disposable scraper, fuel, glass, molten glass, processed asbestos, pure rock, rock, rock brick, sand, hardened asbestos brick, and money. `render()` replaces underscores in variable names with spaces, capitalizes the first letter, and prints each resource on its own line.
 
 - Saves are written to the `data` key in `localStorage` and are auto-saved after every gather, trade, and craft action.
 - Loading merges key by key: only fields that still exist in the current version are restored; fields removed in older versions are silently ignored, so upgrades don't throw errors.
@@ -94,6 +99,7 @@ A typical production line: mine asbestos → sell it for money → buy Bars → 
 | `storage.js` | `save()` / `load()` — `localStorage`-based saves with version compatibility handling |
 | `LICENSE` | MIT license, Copyright (c) 2026 AWGZYXDCZS |
 | `README.md` | This file |
+| `pics/` | Screenshots referenced by the README (e.g. the GitHub Pages preview) |
 
 Module relationships: `index.html` → `main.js` → `doms.js` / `rand.js` / `storage.js`.
 
@@ -101,7 +107,7 @@ Module relationships: `index.html` → `main.js` → `doms.js` / `rand.js` / `st
 
 ## Current Version Notes
 
-- `sand` and `rock_brick` have no downstream use in the v1.3.0 recipes; they are reserved resources.
+- `rock_brick` still has no downstream use in the v1.3.0 recipes and is a reserved resource; `sand` now feeds the glass line (`Smelt sand` → `Smelt glass`).
 - The button label `Nake disposable scraper` is most likely a typo for `Make disposable scraper`; the function itself works fine.
 - Processing asbestos yields a random value between 6 and 10, not a fixed amount.
 - All buttons are full-width with fixed percentage heights and are designed primarily for wide desktop layouts; text may scroll horizontally on narrow screens.
