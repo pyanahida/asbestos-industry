@@ -1,5 +1,5 @@
 import { DOM } from "./doms.js";
-import { randint } from "./rand.js";
+import { randint, switchPage } from "./rand.js";
 import { save, load } from "./storage.js";
 
 export function main() {
@@ -22,7 +22,8 @@ let data = {
     rock_brick: 0,
     sand: 0,
     sclerotic_asbestos_brick: 0,
-    money: 0
+    money: 0,
+    hp: 200
 };
 
 // Defines
@@ -37,6 +38,11 @@ function render() {
     
     // Traverse
     for (const i in data) {
+        if (i === "hp") {
+            DOM.Hp.textContent = "❤️".repeat(Math.floor(data[i] / 20));
+            continue;
+        }
+        
         // Convert underscores to spaces
         const parsedName = i.replace(/_/g, " ");
         
@@ -50,18 +56,6 @@ function render() {
     }
     
     DOM.Bag.textContent = temp;
-}
-
-function switchPage(to) {
-    const divs = document.querySelectorAll('div.page');
-    divs.forEach(div => {
-        // Switch
-        if (div.id === to) {
-            div.hidden = false;
-        } else {
-            div.hidden = true;
-        }
-    });
 }
 
 // Check whether the specified quantity of the specified item is available
@@ -95,7 +89,9 @@ DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
 DOM.MineRock.addEventListener('click', () => { get('rock', 1); });
 DOM.MineSand.addEventListener('click', () => { get('sand', 1); });
 DOM.GotoShop.addEventListener('click', () => { switchPage('shop'); });
+DOM.GotoFight.addEventListener('click', () => { switchPage('fight'); });
 DOM.GotoHome.addEventListener('click', () => { switchPage('home'); });
+DOM.GotoHome2.addEventListener('click', () => { switchPage('home'); });
 DOM.Repo.addEventListener('click', () => { window.location.href = 'https://github.com/pyanahida/asbestos-industry'; });
 // Sellings
 DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
@@ -117,6 +113,8 @@ DOM.SmeltRock.addEventListener('click', () => { buy({fuel: 1000, rock: 1}, {pure
 DOM.SmeltAsb.addEventListener('click', () => { buy({fuel: 1000, asbestos_plate_embryo: 1}, {asbestos_plate: 1}); });
 DOM.SmeltSand.addEventListener('click', () => { buy({fuel: 1000, sand: 1}, {glass: 1}); });
 DOM.SmeltGlass.addEventListener('click', () => { buy({fuel: 1000, glass: 1}, {molten_glass: 1}); });
+// Fightings
+DOM.Cure.addEventListener('click', () => { alert("Looking forward to v2.5.0"); });
 
 // Loaded
 window.addEventListener('load', () => {

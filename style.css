@@ -28,6 +28,10 @@ button.shop-glass-btn {
     background-color: rgba(185, 229, 255, 0.4117647059);
 }
 
+button.fight-btn {
+    background-color: #F9FFA3;
+}
+
 button {
     justify-content: center;
     align-items: center;

@@ -23,7 +23,14 @@ export const DOM = {
     MineRock: document.getElementById("mine-rock"),
     MineSand: document.getElementById("mine-sand"),
     Bag: document.getElementById("bag"),
+    
+    Hp: document.getElementById("hp"),
+    Cure: document.getElementById("cure"),
+    
     GotoShop: document.getElementById("goto-shop"),
+    GotoFight: document.getElementById("goto-fight"),
     GotoHome: document.getElementById("goto-home"),
+    GotoHome2: document.getElementById("goto-home2"),
+    
     Repo: document.getElementById("repo")
 };
