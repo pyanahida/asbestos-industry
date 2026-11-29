@@ -79,42 +79,38 @@ A second line runs in parallel: dig sand → buy fuel → `Smelt sand` into Glas
 ## Relationship Diagram
 
 ```mermaid
-
----
-title: Asbestos Industry — Button Production Flow (v2.3.0)
----
 flowchart LR
-    subgraph HOME["HOME — gather (+1 per click)"]
+    subgraph HOME["HOME — gather +1 per click"]
         direction TB
-        B_MINING["Mining asbestos<br/>→ Asbestos +1"]
-        B_QUARRY["Quarrying<br/>→ Rock +1"]
-        B_DIGGING["Digging sand<br/>→ Sand +1"]
+        B_MINING["Mining asbestos<br>→ Asbestos +1"]
+        B_QUARRY["Quarrying<br>→ Rock +1"]
+        B_DIGGING["Digging sand<br>→ Sand +1"]
     end
 
     subgraph BUY["SHOP — buy raw materials"]
         direction TB
-        B_BUY_BAR["Buy bar<br/>- Money x8 → Bar +1"]
-        B_BUY_FUEL["Buy fuel<br/>- Money x60 → Fuel +8000"]
-        B_BUY_GLOVE["Buy disposable glove<br/>- Money x10 → Glove +50"]
+        B_BUY_BAR["Buy bar<br>- Money x8 → Bar +1"]
+        B_BUY_FUEL["Buy fuel<br>- Money x60 → Fuel +8000"]
+        B_BUY_GLOVE["Buy disposable glove<br>- Money x10 → Glove +50"]
     end
 
     subgraph CRAFT["SHOP — craft"]
         direction TB
-        B_SCRAPER["Make disposable scraper<br/>- Bar x2 + Rock x3 → Scraper +137"]
-        B_PROC_ASB["Process asbestos<br/>- Asbestos x1 + Scraper x8 → Processed asbestos +6-10 (rand)"]
-        B_EMBRYO["Make asbestos embryo<br/>- Processed asbestos x4 → Embryo +1"]
-        B_SMELT_EMBRYO["Smelt asbestos embryo<br/>- Fuel x1000 + Embryo x1 → Asbestos plate +1"]
-        B_SMELT_ROCK["Smelt rock<br/>- Fuel x1000 + Rock x1 → Pure rock +1"]
-        B_ROCK_BRICK["Process pure rock<br/>- Pure rock x4 → Rock brick +4"]
-        B_ASB_BRICK["Make asbestos brick<br/>- Rock brick x1 + Plate x1 → Asbestos brick +1"]
-        B_HARD_BRICK["Process asbestos brick<br/>- Asbestos brick x1 + Plate x1 → Hardened brick +1"]
-        B_SMELT_SAND["Smelt sand<br/>- Fuel x1000 + Sand x1 → Glass +1"]
-        B_SMELT_GLASS["Smelt glass<br/>- Fuel x1000 + Glass x1 → Molten glass +1"]
-        B_PROC_GLASS["Process glass<br/>- Molten glass x1 + Glove x10 → Fiberglass +12-16 (rand)"]
+        B_SCRAPER["Make disposable scraper<br>- Bar x2 + Rock x3 → Scraper +137"]
+        B_PROC_ASB["Process asbestos<br>- Asbestos x1 + Scraper x8 → Processed asbestos +6-10 rand"]
+        B_EMBRYO["Make asbestos embryo<br>- Processed asbestos x4 → Embryo +1"]
+        B_SMELT_EMBRYO["Smelt asbestos embryo<br>- Fuel x1000 + Embryo x1 → Asbestos plate +1"]
+        B_SMELT_ROCK["Smelt rock<br>- Fuel x1000 + Rock x1 → Pure rock +1"]
+        B_ROCK_BRICK["Process pure rock<br>- Pure rock x4 → Rock brick +4"]
+        B_ASB_BRICK["Make asbestos brick<br>- Rock brick x1 + Plate x1 → Asbestos brick +1"]
+        B_HARD_BRICK["Process asbestos brick<br>- Asbestos brick x1 + Plate x1 → Hardened brick +1"]
+        B_SMELT_SAND["Smelt sand<br>- Fuel x1000 + Sand x1 → Glass +1"]
+        B_SMELT_GLASS["Smelt glass<br>- Fuel x1000 + Glass x1 → Molten glass +1"]
+        B_PROC_GLASS["Process glass<br>- Molten glass x1 + Glove x10 → Fiberglass +12-16 rand"]
     end
 
     subgraph SELL["SHOP — sell"]
-        B_SELL_ASB["Sell asbestos<br/>- Asbestos x1 → Money +100"]
+        B_SELL_ASB["Sell asbestos<br>- Asbestos x1 → Money +100"]
     end
 
     B_MINING -->|Asbestos x1| B_SELL_ASB
