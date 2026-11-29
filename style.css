@@ -49,6 +49,15 @@ button.shop-basic-btn {
     margin-bottom: -3px;
 }
 
+button.shop-glass-btn {
+    width: 100%;
+    height: 10%;
+    border: 3px solid #000;
+    background-color: rgba(185 229 255 105);
+    font-size: 30px;
+    margin-bottom: -3px;
+}
+
 button {
     justify-content: center;
     align-items: center;
