@@ -1,0 +1,70 @@
+flowchart LR
+    subgraph HOME["HOME — gather +1 per click"]
+        direction TB
+        B_MINING["Mining asbestos<br>→ Asbestos +1"]
+        B_QUARRY["Quarrying<br>→ Rock +1"]
+        B_DIGGING["Digging sand<br>→ Sand +1"]
+    end
+
+    subgraph BUY["SHOP — buy raw materials"]
+        direction TB
+        B_BUY_BAR["Buy bar<br>- Money x8 → Bar +1"]
+        B_BUY_FUEL["Buy fuel<br>- Money x60 → Fuel +8000"]
+        B_BUY_GLOVE["Buy disposable glove<br>- Money x10 → Glove +50"]
+    end
+
+    subgraph CRAFT["SHOP — craft"]
+        direction TB
+        B_SCRAPER["Make disposable scraper<br>- Bar x2 + Rock x3 → Scraper +137"]
+        B_PROC_ASB["Process asbestos<br>- Asbestos x1 + Scraper x8 → Processed asbestos +6-10 rand"]
+        B_EMBRYO["Make asbestos embryo<br>- Processed asbestos x4 → Embryo +1"]
+        B_SMELT_EMBRYO["Smelt asbestos embryo<br>- Fuel x1000 + Embryo x1 → Asbestos plate +1"]
+        B_SMELT_ROCK["Smelt rock<br>- Fuel x1000 + Rock x1 → Pure rock +1"]
+        B_ROCK_BRICK["Process pure rock<br>- Pure rock x4 → Rock brick +4"]
+        B_ASB_BRICK["Make asbestos brick<br>- Rock brick x1 + Plate x1 → Asbestos brick +1"]
+        B_HARD_BRICK["Process asbestos brick<br>- Asbestos brick x1 + Plate x1 → Hardened brick +1"]
+        B_SMELT_SAND["Smelt sand<br>- Fuel x1000 + Sand x1 → Glass +1"]
+        B_SMELT_GLASS["Smelt glass<br>- Fuel x1000 + Glass x1 → Molten glass +1"]
+        B_PROC_GLASS["Process glass<br>- Molten glass x1 + Glove x10 → Fiberglass +12-16 rand"]
+    end
+
+    subgraph SELL["SHOP — sell"]
+        B_SELL_ASB["Sell asbestos<br>- Asbestos x1 → Money +100"]
+    end
+
+    B_MINING -->|Asbestos x1| B_SELL_ASB
+    B_SELL_ASB -->|Money| B_BUY_BAR
+    B_SELL_ASB -->|Money| B_BUY_FUEL
+    B_SELL_ASB -->|Money| B_BUY_GLOVE
+
+    B_BUY_BAR -->|Bar| B_SCRAPER
+    B_QUARRY -->|Rock| B_SCRAPER
+    B_SCRAPER -->|Scraper x8| B_PROC_ASB
+    B_MINING -->|Asbestos| B_PROC_ASB
+    B_PROC_ASB -->|Processed asbestos x4| B_EMBRYO
+    B_EMBRYO -->|Embryo x1| B_SMELT_EMBRYO
+    B_BUY_FUEL -->|Fuel x1000| B_SMELT_EMBRYO
+    B_SMELT_EMBRYO -->|Asbestos plate| B_ASB_BRICK
+    B_ROCK_BRICK -->|Rock brick x1| B_ASB_BRICK
+    B_ASB_BRICK -->|Asbestos brick x1| B_HARD_BRICK
+    B_SMELT_EMBRYO -->|Asbestos plate x1| B_HARD_BRICK
+    B_HARD_BRICK -.->|final product| DONE_ASB(["Hardened asbestos brick"])
+
+    B_QUARRY -->|Rock x1| B_SMELT_ROCK
+    B_BUY_FUEL -->|Fuel x1000| B_SMELT_ROCK
+    B_SMELT_ROCK -->|Pure rock x4| B_ROCK_BRICK
+
+    B_DIGGING -->|Sand x1| B_SMELT_SAND
+    B_BUY_FUEL -->|Fuel x1000| B_SMELT_SAND
+    B_SMELT_SAND -->|Glass x1| B_SMELT_GLASS
+    B_BUY_FUEL -->|Fuel x1000| B_SMELT_GLASS
+    B_SMELT_GLASS -->|Molten glass x1| B_PROC_GLASS
+    B_BUY_GLOVE -->|Glove x10| B_PROC_GLASS
+    B_PROC_GLASS -.->|final product| DONE_GLASS(["Fiberglass"])
+
+    style DONE_ASB fill:#6d4c41,color:#fff,stroke:#3e2723
+    style DONE_GLASS fill:#0288d1,color:#fff,stroke:#01579b
+    style HOME fill:#f1f8e9,stroke:#558b2f
+    style BUY fill:#fff8e1,stroke:#ff8f00
+    style CRAFT fill:#eceff1,stroke:#455a64
+    style SELL fill:#fce4ec,stroke:#ad1457

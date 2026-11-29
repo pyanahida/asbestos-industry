@@ -13,6 +13,7 @@ export const DOM = {
     BuyFuel: document.getElementById("buy-fuel"),
     BuyBar: document.getElementById("buy-bar"),
     BuyGlove: document.getElementById("buy-glove"),
+    BuyMedicine: document.getElementById("buy-medicine"),
     
     SmeltAsb: document.getElementById("smelt-asb"),
     SmeltRock: document.getElementById("smelt-rock"),
@@ -26,6 +27,7 @@ export const DOM = {
     
     Hp: document.getElementById("hp"),
     Cure: document.getElementById("cure"),
+    Attack: document.getElementById("attack"),
     
     GotoShop: document.getElementById("goto-shop"),
     GotoFight: document.getElementById("goto-fight"),
@@ -34,3 +36,7 @@ export const DOM = {
     
     Repo: document.getElementById("repo")
 };
+
+export const CONST = {
+    MaxHp: 200
+}

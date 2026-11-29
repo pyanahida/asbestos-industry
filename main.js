@@ -1,4 +1,4 @@
-import { DOM } from "./doms.js";
+import { DOM, CONST } from "./doms.js";
 import { randint, switchPage } from "./rand.js";
 import { save, load } from "./storage.js";
 
@@ -15,6 +15,7 @@ let data = {
     fiberglass: 0,
     fuel: 0,
     glass: 0,
+    medicine: 0,
     molten_glass: 0,
     processed_asbestos: 0,
     pure_rock: 0,
@@ -84,6 +85,24 @@ function buy(consume, obtain) {
     render();
 }
 
+// Recover hp
+function recover(consume, add) {
+    if (data.hp >= CONST.MaxHp) {
+        alert("Health is full.");
+        return;
+    }
+    
+    if (data[consume] > 0) {
+        data[consume]--;
+        data.hp += add;
+        if (data.hp > 200) data.hp = 200
+    } else {
+        alert(`Insufficient drug: ${medicine}`);
+    }
+    
+    render();
+}
+
 // Onclick main
 DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
 DOM.MineRock.addEventListener('click', () => { get('rock', 1); });
@@ -99,6 +118,7 @@ DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); 
 DOM.BuyFuel.addEventListener('click', () => { buy({money: 60}, {fuel: 8000}); });
 DOM.BuyBar.addEventListener('click', () => { buy({money: 8}, {bar: 1}); });
 DOM.BuyGlove.addEventListener('click', () => { buy({money: 10}, {disposable_glove: 50}); });
+DOM.BuyMedicine.addEventListener('click', () => { buy({money: 50}, {medicine: 1}); });
 // Processings
 DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, disposable_scraper: 8}, {processed_asbestos: randint(6, 10)}); });
 DOM.ProcessRock.addEventListener('click', () => { buy({pure_rock: 4}, {rock_brick: 4}); });
@@ -114,7 +134,8 @@ DOM.SmeltAsb.addEventListener('click', () => { buy({fuel: 1000, asbestos_plate_e
 DOM.SmeltSand.addEventListener('click', () => { buy({fuel: 1000, sand: 1}, {glass: 1}); });
 DOM.SmeltGlass.addEventListener('click', () => { buy({fuel: 1000, glass: 1}, {molten_glass: 1}); });
 // Fightings
-DOM.Cure.addEventListener('click', () => { alert("Looking forward to v2.5.0"); });
+DOM.Cure.addEventListener('click', () => { recover("medicine", 20); });
+DOM.Attack.addEventListener('click', () => { alert("Please look forward to it."); });
 
 // Loaded
 window.addEventListener('load', () => {
