@@ -4,58 +4,28 @@ html, body {
 }
 
 button.page-btn {
-    width: 100%;
-    height: 20%;
-    border: 3px solid #000;
     background-image: linear-gradient(90deg, #EE630C 0%, #EE630C 10%, #EEE 25%, #FAFAFA 100%);
-    font-size: 30px;
-    margin-bottom: -3px;
 }
 
 button.switch-btn {
-    width: 100%;
-    height: 20%;
-    border: 3px solid #000;
     background-color: #791D1D;
     color: #FFF;
-    font-size: 30px;
-    margin-bottom: -3px;
 }
 
 button.shop-asb-btn {
-    width: 100%;
-    height: 10%;
-    border: 3px solid #000;
     background-image: linear-gradient(90deg, #DDD 0%, #DDD 30%, #AAA 30%, #AAA 36%, #DDD 36%, #DDD 64%, #AAA 64%, #AAA 70%, #DDD 70%, #DDD 100%);
-    font-size: 30px;
-    margin-bottom: -3px;
 }
 
 button.shop-rock-btn {
-    width: 100%;
-    height: 10%;
-    border: 3px solid #000;
     background-image: linear-gradient(90deg, #A4A4A4, #E1E1E1, #BAB0B0);
-    font-size: 30px;
-    margin-bottom: -3px;
 }
 
 button.shop-basic-btn {
-    width: 100%;
-    height: 10%;
-    border: 3px solid #000;
     background-color: #72D498;
-    font-size: 30px;
-    margin-bottom: -3px;
 }
 
 button.shop-glass-btn {
-    width: 100%;
-    height: 10%;
-    border: 3px solid #000;
     background-color: rgba(185, 229, 255, 0.4117647059);
-    font-size: 30px;
-    margin-bottom: -3px;
 }
 
 button {
@@ -63,6 +33,12 @@ button {
     align-items: center;
     overflow-x: auto;
     white-space: nowrap;
+    
+    width: 100%;
+    height: 20%;
+    border: 3px solid #000;
+    font-size: 30px;
+    margin-bottom: -3px;
 }
 
 p {
