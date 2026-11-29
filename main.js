@@ -12,6 +12,8 @@ let data = {
     bar: 0,
     disposable_scraper: 0,
     fuel: 0,
+    glass: 0,
+    molten_glass: 0,
     processed_asbestos: 0,
     pure_rock: 0,
     rock: 0,
@@ -96,16 +98,21 @@ DOM.Repo.addEventListener('click', () => { window.location.href = 'https://githu
 // Sellings
 DOM.SellAsb.addEventListener('click', () => { buy({asbestos: 1}, {money: 100}); });
 // Buyings
-DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, disposable_scraper: 8}, {processed_asbestos: randint(6, 10)}); });
-DOM.MakeEmbryo.addEventListener('click', () => { buy({processed_asbestos: 4}, {asbestos_plate_embryo: 1}); });
-DOM.MakeDs.addEventListener('click', () => { buy({bar: 2, rock: 3}, {disposable_scraper: 137}); });
 DOM.BuyFuel.addEventListener('click', () => { buy({money: 60}, {fuel: 8000}); });
 DOM.BuyBar.addEventListener('click', () => { buy({money: 8}, {bar: 1}); });
-DOM.SmeltAsb.addEventListener('click', () => { buy({fuel: 1000, asbestos_plate_embryo: 1}, {asbestos_plate: 1}); });
-DOM.SmeltRock.addEventListener('click', () => { buy({fuel: 1000, rock: 1}, {pure_rock: 1}); });
+// Processings
+DOM.ProcessAsb.addEventListener('click', () => { buy({asbestos: 1, disposable_scraper: 8}, {processed_asbestos: randint(6, 10)}); });
 DOM.ProcessRock.addEventListener('click', () => { buy({pure_rock: 4}, {rock_brick: 4}); });
-DOM.MakeAsbBrick.addEventListener('click', () => { buy({pure_rock: 1, asbestos_plate_embryo: 1}, {asbestos_brick: 1}); });
 DOM.ProcessAsbBrick.addEventListener('click', () => { buy({asbestos_brick: 1, asbestos_plate: 1}, {sclerotic_asbestos_brick: 1}); });
+// Makings
+DOM.MakeEmbryo.addEventListener('click', () => { buy({processed_asbestos: 4}, {asbestos_plate_embryo: 1}); });
+DOM.MakeDs.addEventListener('click', () => { buy({bar: 2, rock: 3}, {disposable_scraper: 137}); });
+DOM.MakeAsbBrick.addEventListener('click', () => { buy({pure_rock: 1, asbestos_plate_embryo: 1}, {asbestos_brick: 1}); });
+// Smeltings
+DOM.SmeltRock.addEventListener('click', () => { buy({fuel: 1000, rock: 1}, {pure_rock: 1}); });
+DOM.SmeltAsb.addEventListener('click', () => { buy({fuel: 1000, asbestos_plate_embryo: 1}, {asbestos_plate: 1}); });
+DOM.SmeltSand.addEventListener('click', () => { buy({fuel: 1000, sand: 1}, {glass: 1}); });
+DOM.SmeltGlass.addEventListener('click', () => { buy({fuel: 1000, glass: 1}, {molten_glass: 1}); });
 
 // Loaded
 window.addEventListener('load', () => {

@@ -12,6 +12,8 @@ export const DOM = {
    BuyBar: document.getElementById("buy-bar"),
    SmeltAsb: document.getElementById("smelt-asb"),
    SmeltRock: document.getElementById("smelt-rock"),
+   SmeltSand: document.getElementById("smelt-sand"),
+   SmeltGlass: document.getElementById("smelt-glass"),
    ProcessRock: document.getElementById("process-rock"),
    MakeAsbBrick: document.getElementById("make-asbbrick"),
    ProcessAsbBrick: document.getElementById("process-asbbrick"),
