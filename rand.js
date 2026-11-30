@@ -13,3 +13,7 @@ export function switchPage(to) {
         }
     });
 }
+
+export function forward() {
+    alert("Please look forward to it.");
+}

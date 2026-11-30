@@ -26,6 +26,7 @@ export const DOM = {
     Bag: document.getElementById("bag"),
     
     Hp: document.getElementById("hp"),
+    MonsterHp: document.getElementById("mhp"),
     Cure: document.getElementById("cure"),
     Attack: document.getElementById("attack"),
     
@@ -38,5 +39,10 @@ export const DOM = {
 };
 
 export const CONST = {
-    MaxHp: 200
+    MaxHp: 200,
+    MonsterMaxHp: 160,
+    Whitelist: ["hp", "monster_hp", "monsters"],
+    DamageTable: {
+        "hand": 10
+    }
 }

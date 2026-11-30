@@ -1,5 +1,5 @@
 import { DOM, CONST } from "./doms.js";
-import { randint, switchPage } from "./rand.js";
+import { randint, switchPage, forward } from "./rand.js";
 import { save, load } from "./storage.js";
 
 export function main() {
@@ -23,8 +23,11 @@ let data = {
     rock_brick: 0,
     sand: 0,
     sclerotic_asbestos_brick: 0,
+    string: 0,
     money: 0,
-    hp: 200
+    hp: CONST.MaxHp,
+    monster_hp: CONST.MonsterMaxHp,
+    monsters: 0 // count
 };
 
 // Defines
@@ -39,8 +42,7 @@ function render() {
     
     // Traverse
     for (const i in data) {
-        if (i === "hp") {
-            DOM.Hp.textContent = "❤️".repeat(Math.floor(data[i] / 20));
+        if (CONST.Whitelist.includes(i)) {
             continue;
         }
         
@@ -51,12 +53,16 @@ function render() {
         const showName = (
             parsedName.slice(0, 1).toUpperCase() +
             parsedName.slice(1)
-        )
+        );
         
         temp += `${showName}: ${data[i]}\n`;
     }
     
     DOM.Bag.textContent = temp;
+    
+    // 2
+    DOM.Hp.textContent = "❤️".repeat(Math.floor(data.hp / 20));
+    DOM.MonsterHp.textContent = `${data.monster_hp} / ${CONST.MonsterMaxHp}`;
 }
 
 // Check whether the specified quantity of the specified item is available
@@ -95,13 +101,37 @@ function recover(consume, add) {
     if (data[consume] > 0) {
         data[consume]--;
         data.hp += add;
-        if (data.hp > 200) data.hp = 200
+        if (data.hp > CONST.MaxHp) data.hp = CONST.MaxHp;
     } else {
-        alert(`Insufficient drug: ${medicine}`);
+        alert(`Insufficient drug: ${data[consume]}`);
     }
     
     render();
+    save(data, "data");
 }
+
+// Fight monsters
+function kill(type) {
+    const damage = CONST.DamageTable[type];
+    
+    // Hurt
+    data.monster_hp -= damage;
+    
+    // Died
+    if (data.monster_hp <= 0) {
+        data.monster_hp = CONST.MonsterMaxHp;
+        data.monsters++;
+        data.string += randint(2, 4);
+    }
+    // Live
+    else {
+        // pass
+    }
+    
+    render();
+    save(data, "data");
+}
+
 
 // Onclick main
 DOM.MineAsb.addEventListener('click', () => { get('asbestos', 1); });
@@ -135,7 +165,7 @@ DOM.SmeltSand.addEventListener('click', () => { buy({fuel: 1000, sand: 1}, {glas
 DOM.SmeltGlass.addEventListener('click', () => { buy({fuel: 1000, glass: 1}, {molten_glass: 1}); });
 // Fightings
 DOM.Cure.addEventListener('click', () => { recover("medicine", 20); });
-DOM.Attack.addEventListener('click', () => { alert("Please look forward to it."); });
+DOM.Attack.addEventListener('click', () => { kill("hand"); });
 
 // Loaded
 window.addEventListener('load', () => {
